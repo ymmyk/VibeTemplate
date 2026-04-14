@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(just:*)",
+      "Bash(rg:*)",
+      "Bash(ls:*)",
+      "Bash(find:*)",
+      "Bash(cat:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)"
+    ],
+    "deny": [
+      ".env",
+      ".env.local",
+      ".env.just",
+      "**/.env",
+      "**/.env.local",
+      "**/.env.just"
+    ],
+    "ask": []
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -lc 'if command -v just >/dev/null 2>&1; then just fmt file=\"$FILE_PATH\" || just fmt || true; fi'"
+          }
+        ]
+      }
+    ]
+  },
+  "outputStyle": "default"
+}
